@@ -44,6 +44,11 @@ def main() -> None:
         raise SystemExit("entry must be exactly one sentence")
     if any(ch in SENTENCE[:-1] for ch in "!?"):
         raise SystemExit("entry must be exactly one sentence")
+    # The sentence must stay on task: a housecat apologising for the
+    # coffee spill on the keyboard, not a generic cat joke.
+    for noun in ("coffee", "keyboard"):
+        if noun not in SENTENCE:
+            raise SystemExit(f"sentence must mention the {noun}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
